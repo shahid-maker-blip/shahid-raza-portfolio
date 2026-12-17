@@ -108,7 +108,7 @@ nav div{display:flex;gap:clamp(14px,2.6vw,34px)}nav div a:hover{text-decoration:
 #contact .links .act{min-height:58px;text-decoration:none}
 .act::before{content:"";position:absolute;z-index:-1;left:var(--x,50%);top:var(--y,50%);width:620px;aspect-ratio:1;margin:-310px;border-radius:50%;background:#fff;transform:scale(0);transition:transform .55s cubic-bezier(.2,.7,.2,1)}
 .act svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
-.act:hover{transform:none}.act:active,.act:hover:active{box-shadow:0 0 0 3px #3cc8e899,0 4px 12px -8px #04202a}.act i{position:absolute;width:14px;height:14px;margin:-7px;border-radius:50%;background:#0b1b2255;pointer-events:none;animation:rip .6s ease-out forwards}
+.act.hit::before{transform:scale(1)}.act:hover{transform:none}.act:active,.act:hover:active{box-shadow:0 0 0 3px #3cc8e899,0 4px 12px -8px #04202a}.act i{position:absolute;width:14px;height:14px;margin:-7px;border-radius:50%;background:#0b1b2255;pointer-events:none;animation:rip .6s ease-out forwards}
 @keyframes rip{to{transform:scale(34);opacity:0}}
 @media(hover:hover){.act:hover{box-shadow:0 0 0 3px #3cc8e866,0 12px 30px -12px #04202a}.act:hover::before{transform:scale(1)}.act:hover svg{transform:translateX(3px)}.act:hover .dots{animation:dots .9s infinite}.act:hover .go{transform:translateY(3px)}}
 .act:focus-visible::before{transform:scale(1)}@keyframes dots{50%{opacity:.15}}
@@ -130,14 +130,14 @@ const nav=()=>$('nav').classList.toggle('on',scrollY>60);addEventListener('scrol
 for(const a of document.querySelectorAll('a[href^="#"]'))a.addEventListener('click',e=>{e.preventDefault();$(a.hash.slice(1)).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
 // Phones open their mail app. Computers often have none set up, so there the button opens a new Gmail message.
 if(matchMedia('(hover:hover) and (pointer:fine)').matches){const m=$('send');m.href='https://mail.google.com/mail/?view=cm&fs=1&to=shahidraaza30@gmail.com';m.target='_blank';m.rel='noopener'}
-// Buttons: the fill grows from where the pointer enters, and a click leaves a ripple. The buttons themselves stay still.
+// Buttons: the fill grows from where the pointer enters, and a click or tap fills it white and leaves a ripple. The buttons themselves stay still.
 const still=matchMedia('(prefers-reduced-motion:reduce)');
 for(const b of document.querySelectorAll('.act')){
   const at=e=>{const r=b.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top,r]};
   const put=e=>{const[x,y]=at(e);b.style.setProperty('--x',x+'px');b.style.setProperty('--y',y+'px')};
   b.addEventListener('pointerenter',put);
   b.addEventListener('pointerleave',put);
-  b.addEventListener('pointerdown',e=>{if(still.matches)return;const[x,y]=at(e),i=document.createElement('i');i.style.left=x+'px';i.style.top=y+'px';b.append(i);setTimeout(()=>i.remove(),650)});
+  b.addEventListener('pointerdown',e=>{put(e);clearTimeout(b.t);b.classList.add('hit');b.t=setTimeout(()=>b.classList.remove('hit'),900);if(still.matches)return;const[x,y]=at(e),i=document.createElement('i');i.style.left=x+'px';i.style.top=y+'px';b.append(i);setTimeout(()=>i.remove(),650)});
 }
 
 if(window.gsap&&window.ScrollTrigger){
