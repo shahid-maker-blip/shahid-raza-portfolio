@@ -30,7 +30,7 @@ The cards slide in one by one as you scroll down, and go back as you scroll up.
 
 - Works on phones, tablets and computers
 - Scroll animations with GSAP ScrollTrigger
-- Buttons to message me on WhatsApp or copy my email
+- Buttons to message me on WhatsApp or send me an email
 - Animations turn off for people who have reduced motion set on their device
 
 ## Built With

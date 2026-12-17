@@ -108,7 +108,6 @@ nav div{display:flex;gap:clamp(14px,2.6vw,34px)}nav div a:hover{text-decoration:
 #contact .links .act{min-height:58px;text-decoration:none}
 .act::before{content:"";position:absolute;z-index:-1;left:var(--x,50%);top:var(--y,50%);width:620px;aspect-ratio:1;margin:-310px;border-radius:50%;background:#fff;transform:scale(0);transition:transform .55s cubic-bezier(.2,.7,.2,1)}
 .act svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
-.act .tick{display:none}.act.done .tick{display:block}.act.done .tick~svg{display:none}.act.done::before{transform:scale(1)}
 .act:hover{transform:none}.act:active,.act:hover:active{box-shadow:0 0 0 3px #3cc8e899,0 4px 12px -8px #04202a}.act i{position:absolute;width:14px;height:14px;margin:-7px;border-radius:50%;background:#0b1b2255;pointer-events:none;animation:rip .6s ease-out forwards}
 @keyframes rip{to{transform:scale(34);opacity:0}}
 @media(hover:hover){.act:hover{box-shadow:0 0 0 3px #3cc8e866,0 12px 30px -12px #04202a}.act:hover::before{transform:scale(1)}.act:hover svg{transform:translateX(3px)}.act:hover .dots{animation:dots .9s infinite}.act:hover .go{transform:translateY(3px)}}
@@ -120,7 +119,7 @@ footer{background:var(--deep);padding:26px max(5vw,20px);color:var(--soft);font-
 <p>I'm looking for work in Junior Web Development, Website Management or IT Support.</p>
 <a class="mail" href="mailto:shahidraaza30@gmail.com">shahidraaza30@gmail.com</a>
 <a class="tel" href="tel:+923334520610">+92 333 4520610</a>
-<div class="links"><a class="btn act" href="https://wa.me/923334520610"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.4-4A8.5 8.5 0 1 1 8.600 18.800z"/><path class="dots" d="M8.500 11.500h.01M12 11.500h.01M15.500 11.500h.01"/></svg>Message On WhatsApp</a><button class="btn act" id="copy" type="button"><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span id="copyt" aria-live="polite">Copy Email</span></button><a href="https://www.linkedin.com/in/shahidraza30">LinkedIn</a><a href="https://github.com/shahid-maker-blip">GitHub</a></div>
+<div class="links"><a class="btn act" href="https://wa.me/923334520610"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.4-4A8.5 8.5 0 1 1 8.600 18.800z"/><path class="dots" d="M8.500 11.500h.01M12 11.500h.01M15.500 11.500h.01"/></svg>Message On WhatsApp</a><a class="btn act" id="send" href="mailto:shahidraaza30@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.500 7l8.500 6 8.500-6"/></svg>Send Email</a><a href="https://www.linkedin.com/in/shahidraza30">LinkedIn</a><a href="https://github.com/shahid-maker-blip">GitHub</a></div>
 </div></section>
 <footer><div class="in">© 2026 Shahid Raza</div></footer>
 
@@ -129,7 +128,8 @@ footer{background:var(--deep);padding:26px max(5vw,20px);color:var(--soft);font-
 const $=i=>document.getElementById(i);
 const nav=()=>$('nav').classList.toggle('on',scrollY>60);addEventListener('scroll',nav,{passive:true});nav();
 for(const a of document.querySelectorAll('a[href^="#"]'))a.addEventListener('click',e=>{e.preventDefault();$(a.hash.slice(1)).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
-let back;$('copy').addEventListener('click',async()=>{let t='Email Copied';try{await navigator.clipboard.writeText('shahidraaza30@gmail.com');$('copy').classList.add('done')}catch{t='Select It Above'}$('copyt').textContent=t;clearTimeout(back);back=setTimeout(()=>{$('copyt').textContent='Copy Email';$('copy').classList.remove('done')},2000)});
+// Phones open their mail app. Computers often have none set up, so there the button opens a new Gmail message.
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){const m=$('send');m.href='https://mail.google.com/mail/?view=cm&fs=1&to=shahidraaza30@gmail.com';m.target='_blank';m.rel='noopener'}
 // Buttons: the fill grows from where the pointer enters, and a click leaves a ripple. The buttons themselves stay still.
 const still=matchMedia('(prefers-reduced-motion:reduce)');
 for(const b of document.querySelectorAll('.act')){
