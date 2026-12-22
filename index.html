@@ -65,13 +65,15 @@ nav div{display:flex;gap:clamp(14px,2.6vw,34px)}nav div a:hover{text-decoration:
 .card img{width:100%;aspect-ratio:1.6;object-fit:cover}.card div{padding:22px 24px 14px;display:flex;flex-direction:column;flex:1}
 .card h3{font-size:24px;line-height:1.2}.card p{margin-top:8px;font-size:16px;line-height:1.5}.card .tech{color:#3f6270;font-size:15px}
 .card span{margin-top:auto;padding-top:10px;display:flex;gap:22px}.card a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-underline-offset:5px;text-decoration-thickness:2px;text-decoration-color:#12a3c4}
-@media(min-width:900px){.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+@media(min-width:760px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}}
+@media(min-width:1200px){#work .in{max-width:1320px}.cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}.card div{padding:20px 20px 12px}
 .pin .in{width:100%}#work.pin{min-height:100vh;display:flex;align-items:center;padding-block:70px 30px}}
 #work,#experience{overflow:clip}
 </style>
-<section class="band" id="work"><div class="in"><h2>Three Projects You Can Open</h2>
-<p class="lead">All three are live. I built them with AI-assisted development and handled testing, fixes and getting them online.</p>
+<section class="band" id="work"><div class="in"><h2>Four Projects You Can Open</h2>
+<p class="lead">All four are live. I built them with AI-assisted development and handled testing, fixes and getting them online.</p>
 <div class="cards">
+<article class="card"><img src="foliofy.jpg" alt="Foliofy home page"><div><h3>Foliofy</h3><p>Free portfolio builder with 30 themes. It fills in your details from a CV and gives you your own link, in English and Urdu.</p><p class="tech">JavaScript, Node.js, Supabase, PostgreSQL</p><span><a href="https://foliofy-alpha.vercel.app">Open Site</a><a href="https://github.com/shahid-maker-blip/foliofy">Code</a></span></div></article>
 <article class="card"><img src="jahan.jpg" alt="Jahan Logistics home page"><div><h3>Jahan Logistics</h3><p>Company website with customer accounts, shipment tracking and online quote requests.</p><p class="tech">React, TypeScript, FastAPI, PostgreSQL</p><span><a href="https://jahan-logistics-web.vercel.app">Open Site</a><a href="https://github.com/shahid-maker-blip/jahan-logistics">Code</a></span></div></article>
 <article class="card"><img src="insightai.jpg" alt="InsightAI document workspace"><div><h3>InsightAI</h3><p>Upload a PDF, Word or text file, get a summary and ask questions about what's in it.</p><p class="tech">Python, FastAPI, PostgreSQL, Groq API</p><span><a href="https://insight-ai-one-blush.vercel.app">Open App</a><a href="https://github.com/shahid-maker-blip/InsightAI">Code</a></span></div></article>
 <article class="card"><img src="alpha.jpg" alt="Alpha Painting Group home page"><div><h3>Alpha Painting Group</h3><p>Business website for a Melbourne painting company, with services, project photos and a contact form.</p><p class="tech">HTML, CSS, JavaScript</p><span><a href="https://alpha-painting-group.netlify.app">Open Site</a><a href="https://github.com/shahid-maker-blip/alpha-painting-group">Code</a></span></div></article>
@@ -143,8 +145,8 @@ for(const b of document.querySelectorAll('.act')){
 if(window.gsap&&window.ScrollTrigger){
 gsap.registerPlugin(ScrollTrigger);
 // scrub ties each animation to the scroll position, so scrolling up plays it backwards.
-const mm=gsap.matchMedia(),ok='(prefers-reduced-motion:no-preference)',big=' and (min-width:900px) and (min-height:720px)';
-const cards=gsap.utils.toArray('.card'),tilt=[-2.2,1.2,-1.4];
+const mm=gsap.matchMedia(),ok='(prefers-reduced-motion:no-preference)',big=' and (min-width:1200px) and (min-height:720px)';
+const cards=gsap.utils.toArray('.card'),tilt=[-2,1.2,-1.4,1.8];
 
 mm.add(ok,()=>{
   const hero={trigger:'.hero',start:'top top',end:'bottom top',scrub:true};
@@ -157,14 +159,14 @@ mm.add(ok+big,()=>{
   $('work').classList.add('pin');
   const from=i=>({y:()=>innerHeight*.6,rotation:i%2?12:-12,autoAlpha:0}),to=i=>({y:0,rotation:tilt[i],autoAlpha:1,duration:1,ease:'power2.out'});
   gsap.fromTo(cards[0],from(0),{...to(0),scrollTrigger:{trigger:'#work',start:'top 65%',end:'top top',scrub:.6,invalidateOnRefresh:true}});
-  const tl=gsap.timeline({scrollTrigger:{trigger:'#work',start:'top top',end:'+=160%',pin:true,scrub:.6,invalidateOnRefresh:true}});
+  const tl=gsap.timeline({scrollTrigger:{trigger:'#work',start:'top top',end:'+=220%',pin:true,scrub:.6,invalidateOnRefresh:true}});
   cards.slice(1).forEach((c,i)=>tl.fromTo(c,from(i+1),to(i+1),i*.9));
   tl.to({},{duration:.4});
   return()=>$('work').classList.remove('pin');
 });
 
 // Phones and small windows: no pinning, each card slides in as it arrives.
-mm.add(ok+' and (max-width:899.9px), '+ok+' and (max-height:719.9px)',()=>{
+mm.add(ok+' and (max-width:1199.9px), '+ok+' and (max-height:719.9px)',()=>{
   cards.forEach((c,i)=>gsap.from(c,{y:90,rotation:i%2?7:-7,autoAlpha:0,ease:'power2.out',scrollTrigger:{trigger:c,start:'top bottom',end:'top 60%',scrub:.5}}));
 });
 

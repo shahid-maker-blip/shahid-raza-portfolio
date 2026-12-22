@@ -56,7 +56,7 @@ Open `index.html` in your browser. There is nothing to install.
 | --- | --- |
 | `index.html` | The whole page: content, styles and script |
 | `cover.jpg`, `shahid.jpg` | Cover picture and my photo |
-| `jahan.jpg`, `insightai.jpg`, `alpha.jpg` | Project pictures |
+| `foliofy.jpg`, `jahan.jpg`, `insightai.jpg`, `alpha.jpg` | Project pictures |
 | `gsap.min.js`, `ScrollTrigger.min.js` | Animation library |
 | `docs/` | Screenshots for this README |
 
